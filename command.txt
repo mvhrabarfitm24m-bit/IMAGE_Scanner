@@ -1,0 +1,5 @@
+docker build -f Dockerfile -t image-scanner .
+
+docker run --rm -v "${PWD}/IMAGE_Test:/data" image-scanner --dockerfile /data/Dockerfile --output-dir /data --output dockerfile_results_docker.json
+
+docker run --rm -v "${PWD}/IMAGE_Test:/data" image-scanner --compose /data/docker-compose.yml --output-dir /data --output compose_results_docker.json
